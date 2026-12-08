@@ -29,8 +29,8 @@
 	<scm>
 		<connection>scm:git:https://github.com/alexd-ev/online-cinemas.git</connection>
 		<developerConnection>scm:git:https://github.com/alexd-ev/online-cinemas.git</developerConnection>
-		<tag/>
-		<url>https://github.com/alexd-ev/online-cinemas</url>
+		<tag>v1.0.0</tag>
+		<url>https://github.com/alexd-ev/online-cinemas/releases/tag/v1.0.0</url>
 	</scm>
 	<properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
