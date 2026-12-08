@@ -6,8 +6,8 @@ My online cinemas website project showcasing backend deployment on Amazon EC2.
 For backend deployment using the AWS Management Console is preferred, but can be achieved using the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
 
 ## Amazon EC2
-Launch an EC2 instance. This example uses an Ubuntu Server 26.04 (64-bit) VM image, and the t3.micro instance type is sufficient for this application. Create a login key pair, then use these inbound security group rules:
-- `SSH` for your IP, to SSH only from your current machine for security
+Launch an EC2 instance. This example uses an Ubuntu Server 26.04 (64-bit) VM image, and the t3.small instance type is needed for running three Docker containers. Create a login key pair, then use these inbound security group rules:
+- `SSH` for your IP, to SSH only from your current machine for security. Note that this will break CD, as the GitHub Actions runner will not be able to SSH into the instance. If using CD, then open it for anywhere instead.
 - `Custom TCP`: port 8080 for anywhere, so any machine can connect to the website through the application port
 - `Custom TCP`: port 9000 for your IP, to admin the MySQL database from your current machine only
 - `All ICMP - IPv4` for your IP, to diagnose instance connectivity issues from your current machine
