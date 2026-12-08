@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout.html}">
+
+    <head>
+        <title>Welcome to Online Cinemas</title>
+        <script src="content-script.js"></script>
+    </head>
+
+    <body>
+        <div layout:fragment="content">
+            <div class="mt-4 p-5 bg-primary text-white rounded">
+                <h1>Welcome to Online Cinemas!</h1>
+                <h2 th:text="${message}">Welcome!</h2>
+                <p>Today is <span
+                        th:text="${#dates.format(today,'dd MMMM yyyy' )}">06
+                        December 2026</span> </p>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <a th:href="@{movies}">Browse our selection of movies</a>
+                </div>
+            </div>
+        </div>
+    </body>
+
+</html>
