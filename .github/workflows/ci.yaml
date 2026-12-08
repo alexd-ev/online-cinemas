@@ -1,0 +1,79 @@
+name: Build and Run Tests
+run-name: Running tests for the backend
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+    workflow_dispatch:          # Allow manual triggering of the workflow
+
+concurrency:                        # Prevent duplicate workflow runs for the same branch/PR
+    group: java-backend-tests-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    build-backend:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read          # Minimal permission for checkout
+        steps:
+            - name: Check out repository code
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 1    # Fetch only the latest commit to reduce workflow run time
+
+            - name: Set up JDK 25
+              uses: actions/setup-java@v4
+              with:
+                  java-version: '25'
+                  distribution: 'temurin'
+                  cache: maven
+
+            - name: Build with Maven
+              run: ./mvnw --batch-mode test
+
+    # Build the images and push to GHCR
+    docker-build-push:
+        runs-on: ubuntu-latest
+        # Add permissions to write (push) to GHCR
+        permissions:
+            contents: read
+            packages: write
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        needs: build-backend   # Only push if build and tests succeed
+        steps:
+            - name: Check out repository code
+              uses: actions/checkout@v4
+
+            - name: Set up Docker Buildx
+              uses: docker/setup-buildx-action@v3
+
+            - name: Log in to GitHub Container Registry
+              uses: docker/login-action@v3
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  # This is provided automatically by GH with the packages: write permissions above
+                  password: ${{ secrets.GITHUB_TOKEN }} 
+
+            # Tags: 
+            # type=ref,event=branch tags with the branch name, and 
+            # type=sha adds a short commit SHA tag.
+            - name: Extract metadata (tags, labels)
+              id: meta
+              uses: docker/metadata-action@v5
+              with:
+                  images: ghcr.io/${{ github.repository }}
+                  tags: |
+                      type=ref,event=branch
+                      type=sha
+
+            - name: Build and push Docker image
+              uses: docker/build-push-action@v5
+              with:
+                  context: .
+                  push: ${{ github.event_name != 'pull_request' }}
+                  tags: ${{ steps.meta.outputs.tags }}
+                  labels: ${{ steps.meta.outputs.labels }}
+                  cache-from: type=gha
+                  cache-to: type=gha,mode=max
