@@ -91,13 +91,13 @@ personal-website/
 ├── .gitignore                                  - Ignore maven files
 ├── .secrets.example                            - Act runner secrets template
 ├── .variables                                  - Act runner variables
-├── docker-compose-prod.yaml                    - Production app script with MySQL
-├── docker-compose.yaml                         - App script with MySQL
 ├── Dockerfile                                  - Docker image configuration with H2
 ├── LICENSE                                     - GPL-3.0 licence
+├── README.md                                   - Documentation
+├── docker-compose-prod.yaml                    - Production app script with MySQL
+├── docker-compose.yaml                         - App script with MySQL
 ├── mvnw                                        - Unix maven wrapper binary
 ├── mvnw.cmd                                    - Windows maven wrapper binary
-├── README.md                                   - Documentation
 └── pom.xml                                     - Configure build
 ```
 
@@ -160,7 +160,7 @@ ssh -i /path/to/private_key_file/name.pem -L 9000:127.0.0.1:9000 <user>@<host>
 ```
 Go to: http://localhost:9000/ for the database adminer. Login as `root` with password set in [`.secrets`](.secrets)
 
-## Packaging the Code
+## Packaging the Code and Running Tests
 Package via IDE or run:
 ```bash
 ./mvnw package
