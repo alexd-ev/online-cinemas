@@ -19,7 +19,7 @@ Go to: http://localhost:8080/
 
 To build and run the code using Docker, [Docker Engine](https://docs.docker.com/engine/install/) is required. See [Building and Running the code Remotely](#remotely-using-docker) for using the MySQL database.
 
-GitHub Actions is used to automate running tests, pushing the image to GHCR and deploying to EC2 after successful CI run, which involves pulling the image and running the [`docker-compose-prod.yaml`](docker-compose-prod.yaml) file. This requires setting up an EC2 instance. See [AWS Deployment](docs/aws-deployment.md). GitHub Actions secrets is needed for CI/CD. First enable read and write workflow permissions so GitHub can create the package in the repository Actions settings. Then add the repository Actions secrets and variables as documented in [Running GitHub Actions Locally](#running-github-actions-locally).
+GitHub Actions is used to automate running tests, pushing the image to GHCR and deploying to EC2 after successful CI run, which involves pulling the image and running the [`docker-compose-prod.yaml`](docker-compose-prod.yaml) file. This requires setting up an EC2 instance. See [AWS Deployment](docs/aws-deployment.md). GitHub Actions secrets is needed for CI/CD. Then add the repository Actions secrets and variables as documented in [Running GitHub Actions Locally](#running-github-actions-locally).
 
 Can run [act](https://github.com/nektos/act) for GitHub Actions local running. See [Running GitHub Actions Locally](#running-github-actions-locally). 
 
