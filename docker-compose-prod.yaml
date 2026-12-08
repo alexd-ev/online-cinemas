@@ -1,0 +1,46 @@
+services:
+    java-web:
+        platform: "linux/amd64"
+        image: ghcr.io/alexd-ev/online-cinemas:main
+        restart: unless-stopped
+        ports:
+            - "8080:8080"
+        environment:
+            SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/moviesdatabase?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true
+            SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.cj.jdbc.Driver
+            SPRING_DATASOURCE_USERNAME: root
+            SPRING_DATASOURCE_PASSWORD: ${DB_ROOT_PASSWORD}
+            SPRING_H2_CONSOLE_ENABLED: ${SPRING_H2_CONSOLE_ENABLED}
+        depends_on:
+            db:
+                condition: service_healthy
+
+    db:
+        platform: "linux/amd64"
+        image: mysql:9.7-oracle
+        restart: unless-stopped
+        environment:
+            MYSQL_DATABASE: moviesdatabase
+            MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+        ports:
+            - "127.0.0.1:3306:3306"
+        volumes:
+            - db:/var/lib/mysql
+        healthcheck:
+            test: [ "CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "--password=$$MYSQL_ROOT_PASSWORD" ]
+            start_period: 10s
+            interval: 5s
+            timeout: 5s
+            retries: 20
+
+    adminer:
+        platform: "linux/amd64"
+        image: adminer
+        restart: unless-stopped
+        ports:
+            - 127.0.0.1:9000:8080
+        depends_on:
+            - db
+
+volumes:
+    db:
