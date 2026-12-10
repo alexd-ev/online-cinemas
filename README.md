@@ -11,7 +11,11 @@ It uses the Spring Boot framework, following the MVC design pattern, with a temp
 ![Add Movie Page Screenshot](images/add-movie-page.png)
 
 ## Technical Specification
-To open the website, [JRE 25+](https://jdk.java.net/java-se-ri/25) is required. Run the application using the maven wrapper by running this command in a terminal, which reads the [`pom.xml`](pom.xml) build configuration file and uses the H2 database:
+To open the website, [JRE 25+](https://jdk.java.net/java-se-ri/25) is required. Download the latest released `alexds-online-website-1.0.0.zip` archive found here: https://github.com/alexd-ev/online-cinemas/releases/latest. Extract the files then run the application using Java by running this command in a terminal:
+```bash
+java -jar alexds-online-cinemas-1.0.0.jar
+```
+Or run the application using the maven wrapper by running this command in a terminal, which reads the [`pom.xml`](pom.xml) build configuration file and uses the H2 database:
 ```bash
 ./mvnw spring-boot:run
 ```
