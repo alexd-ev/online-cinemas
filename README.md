@@ -19,7 +19,7 @@ Go to: http://localhost:8080/
 
 To build and run the code using Docker, [Docker Engine](https://docs.docker.com/engine/install/) is required. See [Building and Running the code Remotely](#remotely-using-docker) for using the MySQL database.
 
-GitHub Actions is used to automate running tests, pushing the image to GHCR and deploying to EC2 after successful CI run, which involves pulling the image and running the [`docker-compose-prod.yaml`](docker-compose-prod.yaml) file. This requires setting up an EC2 instance. See [AWS Deployment](docs/aws-deployment.md). GitHub Actions secrets is needed for CI/CD. Then add the repository Actions secrets and variables as documented in [Running GitHub Actions Locally](#running-github-actions-locally).
+GitHub Actions is used to automate running tests, pushing the image to GHCR and deploying to EC2 after successful CI run, which involves pulling the image and running the [`docker-compose-prod.yaml`](docker-compose-prod.yaml) file. This requires setting up an EC2 instance. See [AWS Deployment](docs/aws-deployment.md). GitHub Actions secrets is needed for CI/CD. Go to Environments repository settings. Create an environment named `production` and add these secrets: `EC2_SSH_KEY`, `ENV_FILE` with the contents of [`.env`](.env). As well as these variables: `EC2_HOST` and `EC2_USER`.
 
 Can run [act](https://github.com/nektos/act) for GitHub Actions local running. See [Running GitHub Actions Locally](#running-github-actions-locally). 
 
@@ -148,7 +148,7 @@ For running the CD workflow, first copy the example secrets file:
 ```bash
 cp .secrets.example .secrets
 ```
-And fill in the same GitHub token for reading the GitHub package. As well as the EC2 SSH key and the contents of [`.env`](.env). Also fill in the EC2 host and user in [`.variables`](.variables), then can run:
+And fill in the same GitHub token for reading the GitHub package. As well as the secrets in [Technical Specification](#technical-specification). Also fill in the variables in [`.variables`](.variables), then can run:
 ```bash
 act workflow_dispatch -W .github/workflows/deploy.yaml --secret-file .secrets --var-file .variables
 ```
@@ -156,7 +156,7 @@ Go to http://<your_instance_public_dns_address>:8080/
 
 Because [`.docker-compose-prod.yaml:41`](docker-compose-prod.yaml#L41) does not expose port 9000 (database adminer) on the network, just restricting it to `localhost`, opening an SSH tunnel from your machine is required to access it:
 ```bash
-ssh -i /path/to/private_key_file/name.pem -L 9000:127.0.0.1:9000 <user>@<host>
+ssh -i "/path/to/private/key/file.pem" -L 9000:127.0.0.1:9000 <user>@<host>
 ```
 Go to: http://localhost:9000/ for the database adminer. Login as `root` with password set in [`.secrets`](.secrets)
 
